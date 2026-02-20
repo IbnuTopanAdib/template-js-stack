@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0f0f13;
+  --color-surface: #1a1a23;
+  --color-surface-hover: #23232e;
+
+  --color-primary: #6366f1;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #ec4899;
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: #22d3ee;
+  --color-accent-foreground: #0f0f13;
+
+  --color-border: #27272a;
+  --color-input: #27272a;
+
+  --font-sans: "Inter", "Roboto", system-ui, sans-serif;
+
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px -5px var(--color-primary), 0 0 20px -10px var(--color-secondary);
+    }
+
+    to {
+      box-shadow: 0 0 20px -5px var(--color-primary), 0 0 30px -10px var(--color-secondary);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background text-zinc-100 antialiased selection:bg-primary/30 selection:text-primary-foreground;
+  font-family: var(--font-sans);
+}
+
+/* Custom Scrollbar for that 'tech' feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+}
